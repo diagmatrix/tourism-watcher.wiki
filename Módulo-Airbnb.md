@@ -27,7 +27,7 @@ Class responsible for scraping Airbnb listing pages
 - `results` _List[BeautifulSoup]_ - List containing the raw airbnb pages
 - `listings` _List[ListingData]_ - List containing the data of the listings
 
-#### extract
+### extract
 
 ```python
 def extract(url=AIRBNB_URL, filename: str = None, **kwargs) -> None
@@ -50,7 +50,7 @@ Extract the data from an Airbnb page and save it in a csv file
 - css_permit: CSS classname of the tourism's lodging permit of a listing
 - csv_headers: Headers of the csv file
 
-#### extract\_soup
+### extract\_soup
 
 ```python
 def extract_soup(url: str, load_time: int, click_time: int,
@@ -66,7 +66,7 @@ Extracts the all the result pages for the Airbnb website
 - `click_time`: Time in seconds to wait after clicking the 'Next page' button
 - `css_next_page`: CSS classname of the 'Next page' button
 
-#### scrape\_listings\_links
+### scrape\_listings\_links
 
 ```python
 def scrape_listings_links(css_listings: str, url_selector: Dict) -> List[str]
@@ -83,7 +83,7 @@ Scrapes the results of the Airbnb listings page to get the links to the individu
 
 List of links to the individual listings
 
-#### extract\_listing\_data
+### extract\_listing\_data
 
 ```python
 def extract_listing_data(load_time: int,
@@ -107,7 +107,7 @@ Extracts the data from the listings
 
 A list containing the data from the listings
 
-#### to\_csv
+### to\_csv
 
 ```python
 def to_csv(headers: List[str], filename: str = None) -> None
@@ -120,7 +120,7 @@ Save the listings to a csv file
 - `headers`: Header names for the file
 - `filename`: Name of the csv file (yyyy-mm-dd_listings.csv as default)
 
-#### open
+### open
 
 ```python
 def open() -> None
@@ -128,7 +128,7 @@ def open() -> None
 
 Initializes Selenium browser
 
-#### close
+### close
 
 ```python
 def close() -> None
@@ -136,7 +136,7 @@ def close() -> None
 
 Explicitly close the browser session.
 
-#### \_\_enter\_\_
+### \_\_enter\_\_
 
 ```python
 def __enter__() -> "AirbnbScrapper"
@@ -144,7 +144,7 @@ def __enter__() -> "AirbnbScrapper"
 
 Start the resource when entering a context.
 
-#### \_\_exit\_\_
+### \_\_exit\_\_
 
 ```python
 def __exit__(exc_type, exc_value, traceback) -> None
@@ -203,7 +203,7 @@ Class representing the relevant data for an Airbnb listing
 - `host` _str_ - Username of the host of the Airbnb listing
 - `permit` _str_ - Tourism's lodging permit of the Airbnb listing
 
-#### to\_list
+### to\_list
 
 ```python
 def to_list() -> List[str]
@@ -225,7 +225,7 @@ Supported selenium drivers
 
 # Utils
 
-#### start\_selenium
+### start\_selenium
 
 ```python
 def start_selenium(browser: Browser, arguments: Tuple[str]) -> WebDriver
